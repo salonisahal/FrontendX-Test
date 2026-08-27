@@ -13,13 +13,7 @@ enableScreens(Platform.OS !== 'web');
 
 export default function App() {
   const [fontsLoaded] = useFonts({ 'Inter-Regular': Inter_400Regular, 'Inter-Medium': Inter_500Medium, 'Inter-SemiBold': Inter_600SemiBold, 'Inter-Bold': Inter_700Bold });
-  /* __preview_font_timeout_patch__ */
-  const [__fontTimedOut, __setFontTimedOut] = useState(false);
-  useEffect(() => {
-    const __t = setTimeout(() => __setFontTimedOut(true), 30000);
-    return () => clearTimeout(__t);
-  }, []);
-  if (!fontsLoaded && !__fontTimedOut) return null;
+  if (!fontsLoaded) return null;
   return <GestureHandlerRootView style={styles.root}><SafeAreaProvider style={styles.root}><NavigationContainer><RootNavigator /></NavigationContainer></SafeAreaProvider></GestureHandlerRootView>;
 }
 
